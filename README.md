@@ -93,40 +93,6 @@ Automatically generate hiring reports including:
 
 ---
 
-# 🖼 Screenshots
-
-## Dashboard
-
-> *(Insert screenshot here)*
-
-![Dashboard](screenshots/dashboard.png)
-
----
-
-## Resume Analysis
-
-> *(Insert screenshot here)*
-
-![Analysis](screenshots/analysis.png)
-
----
-
-## AI Interview Generator
-
-> *(Insert screenshot here)*
-
-![Interview](screenshots/interview.png)
-
----
-
-## Candidate Report
-
-> *(Insert screenshot here)*
-
-![Report](screenshots/report.png)
-
----
-
 # 🏗 System Architecture
 
 ```
