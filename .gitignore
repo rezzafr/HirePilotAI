@@ -1,5 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environment
 venv/
 backend/venv/
-backend/__pycache__/
-*.pyc
+
+# Environment variables
 .env
+*.env
+backend/.env
