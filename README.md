@@ -34,8 +34,7 @@ Brief introduction page where recruiters can upload resumes and start the AI hir
 
 ## 📤 Resume Upload
 
-> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ae48faa2-bf5d-44d0-a120-82b49d236d94" />
-<img width="938" height="467" alt="Screenshot 2026-07-05 230920" src="https://github.com/user-attachments/assets/75a9cfe3-09ec-4430-89cc-230b2bf77f25" />
+> <img width="938" height="467" alt="Screenshot 2026-07-05 230920" src="https://github.com/user-attachments/assets/75a9cfe3-09ec-4430-89cc-230b2bf77f25" />
 
 
 Supports PDF resume uploads and sends the file to the FastAPI backend for AI processing.
@@ -81,8 +80,7 @@ Each question includes:
 
 ## 📊 Candidate Dashboard
 
-> **📷 Drag & Drop Dashboard screenshot here**
-
+> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ae48faa2-bf5d-44d0-a120-82b49d236d94" />
 Displays candidate information in a clean dashboard with quick access to AI analysis and recommendations.
 
 ---
