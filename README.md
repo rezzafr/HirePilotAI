@@ -1,164 +1,251 @@
 # 🚀 HirePilot AI
 
-> AI-powered recruitment platform that analyzes resumes, generates interview questions using Google Gemini AI, and assists recruiters in making faster, smarter hiring decisions.
+> AI-powered recruitment platform that analyzes resumes, generates interview questions using Google Gemini AI, and helps recruiters make faster and smarter hiring decisions.
 
 ---
 
-## 📖 Overview
+# 📖 Overview
 
-HirePilot AI is an intelligent recruitment assistant designed to simplify the hiring process.
+HirePilot AI is an AI-powered recruitment assistant that streamlines the hiring process by automating resume analysis and interview preparation.
 
-Instead of manually reviewing resumes and preparing interview questions, recruiters can upload a candidate's resume and receive:
+Recruiters simply upload a candidate's resume, and HirePilot AI will automatically:
 
-- 📄 AI Resume Analysis
-- 🎯 Resume Match Score
-- 💼 Skills & Experience Extraction
-- 🤖 AI-generated Interview Questions
-- 📊 Hiring Recommendation
-- 📑 Candidate Report
+* 📄 Analyze the resume
+* 🎯 Calculate a Resume Match Score
+* 💼 Extract technical and soft skills
+* 🤖 Generate personalized interview questions
+* 📊 Provide hiring recommendations
+* 📑 Produce a candidate evaluation report
 
-Built using **FastAPI**, **JavaScript**, and **Google Gemini AI**.
+Built using **FastAPI**, **Google Gemini 2.5 Flash**, **HTML**, **CSS**, and **JavaScript**.
 
 ---
 
-# ✨ Features
+# 📸 Application Preview
+
+## 🏠 Home Page
+
+> <img width="943" height="467" alt="Screenshot 2026-07-05 230855" src="https://github.com/user-attachments/assets/d89958b6-2038-4a5c-8e3c-13f96a2d8b0f" />
+
+
+Brief introduction page where recruiters can upload resumes and start the AI hiring process.
+
+---
 
 ## 📤 Resume Upload
 
-- Upload PDF resumes
-- Automatically extract candidate information
-- Parse skills, education and work experience
+> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ae48faa2-bf5d-44d0-a120-82b49d236d94" />
+<img width="938" height="467" alt="Screenshot 2026-07-05 230920" src="https://github.com/user-attachments/assets/75a9cfe3-09ec-4430-89cc-230b2bf77f25" />
+
+
+Supports PDF resume uploads and sends the file to the FastAPI backend for AI processing.
 
 ---
 
 ## 🧠 AI Resume Analysis
 
-HirePilot AI evaluates:
+> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ccfb17ba-4191-4b0a-934c-7d2ab1a83f33" />
 
-- Resume Match Score
-- Technical Skills
-- Soft Skills
-- Work Experience
-- Education
-- Strengths
-- Weaknesses
-- Overall Recommendation
+
+The AI analyzes the uploaded resume and provides:
+
+* Resume Match Score
+* Technical Skills
+* Soft Skills
+* Education
+* Work Experience
+* Strengths
+* Weaknesses
+* Overall Recommendation
 
 ---
 
-## 🤖 AI Interview Generator
+## 🤖 AI Interview Question Generator
 
-Generate personalized interview questions based on:
+> <img width="944" height="461" alt="Screenshot 2026-07-05 231251" src="https://github.com/user-attachments/assets/97231faf-3efb-444a-abca-39bc997ae885" />
 
-- Resume
-- Job Description
-- Skills
-- Experience
 
-Questions include:
+Automatically generates interview questions based on:
 
-- Technical Questions
-- Behavioural Questions
+* Resume
+* Skills
+* Experience
+* Job Description
 
-Each question contains:
+Each question includes:
 
-- Why ask this?
-- Expected Answer
+* Why this question is asked
+* Expected answer
 
 ---
 
 ## 📊 Candidate Dashboard
 
-Manage multiple candidates in one place.
+> **📷 Drag & Drop Dashboard screenshot here**
 
-Features include:
-
-- Candidate cards
-- Match score
-- Recommendation
-- Experience
-- Quick navigation
+Displays candidate information in a clean dashboard with quick access to AI analysis and recommendations.
 
 ---
 
-## 📑 Reports
+## 📑 Candidate Report
 
-Automatically generate hiring reports including:
+> <img width="940" height="470" alt="Screenshot 2026-07-05 231003" src="https://github.com/user-attachments/assets/c25cc6d5-8267-44d0-adc0-d3f0d6436218" />
 
-- Executive Summary
-- Resume Match
-- Strengths
-- Weaknesses
-- Recommendation
+
+Generates a professional hiring report summarizing the candidate's overall suitability.
 
 ---
 
-# 🏗 System Architecture
+# ✨ Features
 
+### 📄 Resume Processing
+
+* Upload PDF resumes
+* Extract candidate information
+* Parse education history
+* Identify technical skills
+* Extract work experience
+
+### 🧠 AI Resume Analysis
+
+* Resume Match Score
+* Skills Evaluation
+* Experience Analysis
+* Education Review
+* Strengths & Weaknesses
+* Hiring Recommendation
+
+### 🤖 AI Interview Question Generator
+
+Generates:
+
+* Technical Questions
+* Behavioural Questions
+
+Each question includes:
+
+* Purpose
+* Expected Answer
+
+### 📊 Candidate Dashboard
+
+* Candidate cards
+* Resume Match Score
+* Hiring Recommendation
+* Experience summary
+* Easy navigation
+
+### 📑 AI Hiring Report
+
+Automatically generates:
+
+* Executive Summary
+* Resume Match
+* Skills Overview
+* Strengths
+* Weaknesses
+* Final Recommendation
+
+---
+
+# 🏗️ System Architecture
+
+```text
+                Resume PDF
+                     │
+                     ▼
+          FastAPI Backend (Python)
+                     │
+                     ▼
+         Google Gemini 2.5 Flash AI
+                     │
+                     ▼
+          AI Resume Processing
+                     │
+        ┌────────────┼────────────┐
+        │            │            │
+        ▼            ▼            ▼
+ Resume Score   Skill Analysis  Interview Questions
+        │            │            │
+        └────────────┼────────────┘
+                     ▼
+          Hiring Recommendation
+                     │
+                     ▼
+           Frontend Dashboard
 ```
-Resume PDF
+
+---
+
+# 🔄 Workflow
+
+```text
+Upload Resume
       │
       ▼
- FastAPI Backend
+Extract Resume Data
       │
       ▼
-Google Gemini AI
+Gemini AI Analysis
       │
       ▼
-AI Analysis
-      │
-      ├── Resume Match
-      ├── Skills
-      ├── Recommendation
-      └── Interview Questions
+Resume Evaluation
       │
       ▼
-Frontend Dashboard
+Interview Question Generation
+      │
+      ▼
+Hiring Recommendation
+      │
+      ▼
+Candidate Report
 ```
 
 ---
 
 # 💻 Tech Stack
 
-### Frontend
+## Frontend
 
-- HTML5
-- CSS3
-- JavaScript
+* HTML5
+* CSS3
+* JavaScript
 
-### Backend
+## Backend
 
-- FastAPI
-- Python
+* Python
+* FastAPI
 
-### AI
+## Artificial Intelligence
 
-- Google Gemini 2.5 Flash
+* Google Gemini 2.5 Flash
 
-### Others
+## APIs
 
-- REST API
-- JSON
-- Git
-- GitHub
+* REST API
+* JSON
+
+## Development Tools
+
+* Git
+* GitHub
+* VS Code
 
 ---
 
 # 📂 Project Structure
 
-```
+```text
 HirePilotAI2026
 │
 ├── backend
 │   ├── main.py
 │   ├── requirements.txt
-│   └── ...
 │
 ├── frontend
 │   ├── index.html
 │   ├── style.css
 │   ├── app.js
-│   └── ...
 │
 ├── README.md
 └── .gitignore
@@ -166,17 +253,15 @@ HirePilotAI2026
 
 ---
 
-# ⚙ Installation
+# ⚙️ Installation
 
-## 1 Clone Repository
+## 1. Clone Repository
 
 ```bash
 git clone https://github.com/rezzafr/HirePilotAI2026.git
 ```
 
----
-
-## 2 Backend
+## 2. Backend Setup
 
 ```bash
 cd backend
@@ -190,65 +275,40 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Backend runs at
+Backend runs at:
 
-```
+```text
 http://127.0.0.1:8000
 ```
 
----
+## 3. Frontend
 
-## 3 Frontend
+Open:
 
-Open
-
-```
+```text
 frontend/index.html
 ```
 
-or run using VS Code Live Server.
-
----
-
-# 🔄 Workflow
-
-```
-Upload Resume
-      │
-      ▼
-Extract Resume Data
-      │
-      ▼
-Gemini AI Analysis
-      │
-      ▼
-Candidate Evaluation
-      │
-      ▼
-Interview Question Generation
-      │
-      ▼
-Hiring Recommendation
-```
+or launch using **VS Code Live Server**.
 
 ---
 
 # 🎯 Future Improvements
 
-- Authentication
-- Database integration
-- Candidate comparison
-- Email interview invitations
-- ATS integration
-- AI interview scoring
-- Voice interview assistant
+* User Authentication
+* Database Integration
+* Candidate Comparison
+* Email Interview Invitations
+* ATS Integration
+* AI Interview Scoring
+* Voice Interview Assistant
+* Recruiter Analytics Dashboard
 
 ---
 
-
-
 # 🏆 Hackathon Project
 
-Developed for an AI-powered recruitment hackathon.
+HirePilot AI was developed for an AI-powered recruitment hackathon to demonstrate how Generative AI can simplify recruitment by automating resume screening, generating interview questions, and assisting recruiters in making faster, more consistent hiring decisions.
 
-HirePilot AI demonstrates how Generative AI can streamline recruitment by reducing manual effort while improving hiring quality.
+---
+
