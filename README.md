@@ -23,74 +23,67 @@ Built using **FastAPI**, **Google Gemini 2.5 Flash**, **HTML**, **CSS**, and **J
 
 # 📸 Application Preview
 
-## 🏠 Home Page
+## 📊 Candidate Dashboard
 
-> <img width="943" height="467" alt="Screenshot 2026-07-05 230855" src="https://github.com/user-attachments/assets/d89958b6-2038-4a5c-8e3c-13f96a2d8b0f" />
+![Hiring dashboard](screenshots/01-dashboard.png)
 
+The hiring overview for the open role. The top band shows the role taken from the job description next to the average match dial, followed by key stats and candidate cards with match score, experience, recommendation and location.
 
-Brief introduction page where recruiters can upload resumes and start the AI hiring process.
+---
+
+## 🔎 Candidate Search
+
+![Searching candidates](screenshots/02-dashboard-search.png)
+
+The search box filters candidates as you type, by name, role, location or skill.
 
 ---
 
 ## 📤 Resume Upload
 
-> <img width="938" height="467" alt="Screenshot 2026-07-05 230920" src="https://github.com/user-attachments/assets/75a9cfe3-09ec-4430-89cc-230b2bf77f25" />
+![Resume upload](screenshots/03-upload.png)
 
+Upload a PDF or DOCX resume and review the job description it will be scored against. The file is sent to the FastAPI backend for AI processing.
 
-Supports PDF resume uploads and sends the file to the FastAPI backend for AI processing.
+---
+
+## ⏳ Analyzing
+
+![Analyzing a resume](screenshots/04-loading.png)
+
+While Gemini reads the resume against the job description, a loading overlay is shown. The candidate is added to the dashboard when the analysis finishes.
 
 ---
 
 ## 🧠 AI Resume Analysis
 
-> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ccfb17ba-4191-4b0a-934c-7d2ab1a83f33" />
+![Candidate analysis](screenshots/05-analysis.png)
 
-
-The AI analyzes the uploaded resume and provides:
-
-* Resume Match Score
-* Technical Skills
-* Soft Skills
-* Education
-* Work Experience
-* Strengths
-* Weaknesses
-* Overall Recommendation
+Each candidate gets a resume match dial, a summary, strengths, missing skills and a hiring recommendation.
 
 ---
 
 ## 🤖 AI Interview Question Generator
 
-> <img width="944" height="461" alt="Screenshot 2026-07-05 231251" src="https://github.com/user-attachments/assets/97231faf-3efb-444a-abca-39bc997ae885" />
+![Interview questions](screenshots/06-interview.png)
 
-
-Automatically generates interview questions based on:
-
-* Resume
-* Skills
-* Experience
-* Job Description
-
-Each question includes:
-
-* Why this question is asked
-* Expected answer
-
----
-
-## 📊 Candidate Dashboard
-
-> <img width="944" height="469" alt="Screenshot 2026-07-05 230939" src="https://github.com/user-attachments/assets/ae48faa2-bf5d-44d0-a120-82b49d236d94" />
-Displays candidate information in a clean dashboard with quick access to AI analysis and recommendations.
+Generates technical and behavioural questions tailored to the candidate and the job description. Each question includes its purpose and an expected answer.
 
 ---
 
 ## 📑 Candidate Report
 
-> <img width="940" height="470" alt="Screenshot 2026-07-05 231003" src="https://github.com/user-attachments/assets/c25cc6d5-8267-44d0-adc0-d3f0d6436218" />
+![Candidate report](screenshots/07-reports.png)
 
+A one-page hiring report with the summary, match score, recommendation, strengths and missing skills, downloadable as a file.
 
-Generates a professional hiring report summarizing the candidate's overall suitability.
+---
+
+## 📱 Mobile
+
+<img src="screenshots/08-mobile-dashboard.png" alt="Dashboard on mobile" width="320">
+
+On small screens the dashboard stacks into a single column.
 
 ---
 
