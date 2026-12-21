@@ -81,6 +81,88 @@ const demoCandidates = [
     }
 ];
 
+const PAGE_META = {
+    dashboard: { title: "Hiring dashboard", subtitle: () => new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }) },
+    upload: { title: "Upload resume", subtitle: () => "Score a resume against the job description" },
+    analysis: { title: "Candidate analysis", subtitle: () => currentCandidate ? currentCandidate.name : "No candidate selected" },
+    interview: { title: "Interview questions", subtitle: () => currentCandidate ? currentCandidate.name : "No candidate selected" },
+    reports: { title: "Reports", subtitle: () => currentCandidate ? currentCandidate.name : "No candidate selected" }
+};
+
+function matchValue(candidate) {
+    return Math.max(0, Math.min(100, Number(candidate && candidate.match) || 0));
+}
+
+// Signature: a compass bearing whose needle follows the score
+function bearing(score) {
+    const angle = (Number(score) || 0) * 3.6;
+    return `<span class="bearing" style="--a:${angle}deg" aria-hidden="true"></span>`;
+}
+
+// Moment: a brass dial for the match score
+function renderDial(container, score, label = "match") {
+    if (!container) return;
+    const value = Math.max(0, Math.min(100, Number(score) || 0));
+    const size = 160;
+    const c = size / 2;
+    const ticks = [];
+
+    for (let i = 0; i < 60; i++) {
+        const major = i % 5 === 0;
+        const angle = (i * 6 - 90) * Math.PI / 180;
+        const r1 = major ? 54 : 57;
+        const r2 = 61;
+        const on = i / 60 < value / 100;
+        ticks.push(`<line class="tick${major ? " major" : ""}${on ? " on" : ""}" x1="${(c + r1 * Math.cos(angle)).toFixed(2)}" y1="${(c + r1 * Math.sin(angle)).toFixed(2)}" x2="${(c + r2 * Math.cos(angle)).toFixed(2)}" y2="${(c + r2 * Math.sin(angle)).toFixed(2)}"/>`);
+    }
+
+    const radius = 70;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference * (1 - value / 100);
+    const needleAngle = (value * 3.6 - 90) * Math.PI / 180;
+    const nx = c + 46 * Math.cos(needleAngle);
+    const ny = c + 46 * Math.sin(needleAngle);
+
+    container.innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
+            <circle class="face" cx="${c}" cy="${c}" r="64"/>
+            ${ticks.join("")}
+            <circle class="track" cx="${c}" cy="${c}" r="${radius}"/>
+            <circle class="arc" cx="${c}" cy="${c}" r="${radius}"
+                stroke-dasharray="${circumference.toFixed(2)}"
+                stroke-dashoffset="${offset.toFixed(2)}"
+                transform="rotate(-90 ${c} ${c})"/>
+            <line class="needle" x1="${c}" y1="${c}" x2="${nx.toFixed(2)}" y2="${ny.toFixed(2)}" opacity=".35"/>
+            <circle class="hub" cx="${nx.toFixed(2)}" cy="${ny.toFixed(2)}" r="2"/>
+        </svg>
+        <div class="dial-value" role="img" aria-label="${value}% ${escapeHtml(label)}">
+            <strong>${value}<small>%</small></strong>
+            <span>${escapeHtml(label)}</span>
+        </div>
+    `;
+}
+
+function formatRecommendation(value) {
+    const text = String(value || "").trim().toLowerCase();
+    return text ? text[0].toUpperCase() + text.slice(1) : "";
+}
+
+function updateOpenRole() {
+    const role = document.getElementById("openRole");
+    const jd = document.getElementById("jd-input");
+    if (!role || !jd) return;
+    const firstLine = jd.value.split("\n").map(line => line.trim()).find(Boolean);
+    role.innerText = firstLine || "Open role";
+}
+
+function updatePageHeader() {
+    const meta = PAGE_META[currentPage] || PAGE_META.dashboard;
+    const title = document.getElementById("pageTitle");
+    const subtitle = document.getElementById("pageSubtitle");
+    if (title) title.innerText = meta.title;
+    if (subtitle) subtitle.innerText = meta.subtitle();
+}
+
 function getInitials(name) {
     return String(name || "?")
         .trim()
@@ -182,9 +264,9 @@ function renderCandidateCards(keyword = "") {
                     </div>
                 </div>
                 <div class="candidate-card-metrics">
-                    <div class="candidate-metric">
-                        <span>Resume Match</span>
-                        <strong>${Number(candidate.match) || 0}%</strong>
+                    <div class="candidate-metric match">
+                        <span>Resume match</span>
+                        <strong>${bearing(matchValue(candidate))}${matchValue(candidate)}%</strong>
                     </div>
                     <div class="candidate-metric">
                         <span>Experience</span>
@@ -192,7 +274,7 @@ function renderCandidateCards(keyword = "") {
                     </div>
                 </div>
                 <div class="candidate-card-footer">
-                    <span class="badge ${recommendationClass(candidate.recommendation)}">${escapeHtml(candidate.recommendation)}</span>
+                    <span class="badge ${recommendationClass(candidate.recommendation)}">${escapeHtml(formatRecommendation(candidate.recommendation))}</span>
                     <small>${escapeHtml(candidate.location || "Location not provided")}</small>
                 </div>
             </article>
@@ -212,6 +294,8 @@ function showPage(page) {
     document.querySelectorAll(".menu[data-page]").forEach(button => {
         button.classList.toggle("active", button.dataset.page === page);
     });
+
+    updatePageHeader();
 
     const searchBox = document.querySelector(".search-box");
     const searchInput = document.getElementById("searchInput");
@@ -235,21 +319,23 @@ function loadDefaultJobDescription() {
 }
 
 function refreshIcons() {
-    if (window.lucide) lucide.createIcons();
+    if (window.lucide) {
+        lucide.createIcons({ attrs: { "stroke-width": 1.5, width: 16, height: 16 } });
+    }
 }
 
 function notify(message) {
     alert(message);
 }
 
-function showLoading(text = "Loading...") {
+function showLoading(text = "Loading") {
     hideLoading();
     const overlay = document.createElement("div");
     overlay.id = "loadingOverlay";
+    overlay.setAttribute("role", "status");
     overlay.innerHTML = `
         <div class="loading-box">
             <div class="spinner"></div>
-            <h3>HirePilot AI</h3>
             <p>${escapeHtml(text)}</p>
         </div>
     `;
@@ -322,8 +408,9 @@ function updateAnalysis() {
 
     document.getElementById("candidate-name").innerText = currentCandidate.name;
     document.getElementById("candidate-role").innerText = currentCandidate.role;
-    document.getElementById("match-score").innerText = `${Number(currentCandidate.match) || 0}%`;
+    document.getElementById("match-score").innerText = `${matchValue(currentCandidate)}%`;
     document.getElementById("ai-summary").innerText = currentCandidate.summary;
+    renderDial(document.getElementById("analysisDial"), matchValue(currentCandidate), "resume match");
 
     const avatar = document.getElementById("candidateAvatar");
     if (avatar) avatar.innerText = getInitials(currentCandidate.name);
@@ -343,7 +430,7 @@ function updateRecommendation() {
     const badge = document.querySelector("#analysis .recommendation");
     if (!badge || !currentCandidate) return;
     badge.className = `recommendation ${recommendationClass(currentCandidate.recommendation)}`;
-    badge.innerText = currentCandidate.recommendation;
+    badge.innerText = formatRecommendation(currentCandidate.recommendation);
 }
 
 function updateInterview() {
@@ -352,15 +439,17 @@ function updateInterview() {
     const fields = {
         "candidate-summary-name": currentCandidate.name,
         "candidate-summary-role": currentCandidate.role,
-        "candidate-summary-match": `Match: ${Number(currentCandidate.match) || 0}%`,
-        "candidate-summary-experience": `Experience: ${currentCandidate.experience}`,
-        "candidate-summary-email": `Email: ${currentCandidate.email}`
+        "candidate-summary-experience": `${currentCandidate.experience} experience`,
+        "candidate-summary-email": currentCandidate.email
     };
 
     Object.entries(fields).forEach(([id, value]) => {
         const element = document.getElementById(id);
         if (element) element.innerText = value;
     });
+
+    const match = document.getElementById("candidate-summary-match");
+    if (match) match.innerHTML = `${bearing(matchValue(currentCandidate))}${matchValue(currentCandidate)}% match`;
 
     const avatar = document.getElementById("candidate-summary-avatar");
     if (avatar) avatar.innerText = getInitials(currentCandidate.name);
@@ -380,16 +469,18 @@ function updateReport() {
     }
 
     const matchScore = document.getElementById("reportMatchScore");
-    if (matchScore) matchScore.innerText = `${Number(currentCandidate.match) || 0}%`;
+    if (matchScore) matchScore.innerHTML = `${bearing(matchValue(currentCandidate))}${matchValue(currentCandidate)}%`;
 
     const recommendationText = document.getElementById("reportRecommendationText");
-    if (recommendationText) recommendationText.innerText = currentCandidate.recommendation;
+    if (recommendationText) recommendationText.innerText = formatRecommendation(currentCandidate.recommendation);
 
     const recommendation = document.getElementById("reportRecommendation");
     if (recommendation) {
         recommendation.className = `recommendation ${recommendationClass(currentCandidate.recommendation)}`;
-        recommendation.innerText = currentCandidate.recommendation;
+        recommendation.innerText = formatRecommendation(currentCandidate.recommendation);
     }
+
+    updatePageHeader();
 
     updateList("reportStrengths", currentCandidate.strengths);
     updateList("reportMissingSkills", currentCandidate.missing);
@@ -415,16 +506,16 @@ async function analyzeCandidate() {
     const jdInput = document.getElementById("jd-input");
 
     if (!fileInput.files || fileInput.files.length === 0) {
-        notify("Please upload a resume file first.");
+        notify("Choose a resume file first");
         return;
     }
 
     if (!jdInput.value.trim()) {
-        notify("Please enter a job description.");
+        notify("Add a job description first");
         return;
     }
 
-    showLoading("Analyzing resume with AI...");
+    showLoading("Reading the resume against the job description");
 
     const formData = new FormData();
     formData.append("file", fileInput.files[0]);
@@ -459,24 +550,24 @@ async function analyzeCandidate() {
 
         hideLoading();
         showPage("dashboard");
-        notify("Analysis complete. Candidate added to Dashboard.");
+        notify(`${analyzedCandidate.name} added to the dashboard`);
     } catch (error) {
         console.error("Analysis error:", error);
         hideLoading();
-        notify("Error analyzing resume: " + error.message);
+        notify("Could not analyze the resume: " + error.message);
     }
 }
 
 async function generateInterviewQuestions() {
     if (!currentCandidate) {
-        notify("Please select or analyze a candidate first.");
+        notify("Select or analyze a candidate first");
         return;
     }
 
     const jdInput = document.getElementById("jd-input");
     const jobDescription = jdInput ? jdInput.value : DEFAULT_JOB_DESCRIPTION;
 
-    showLoading("Generating interview questions with AI...");
+    showLoading(`Writing interview questions for ${currentCandidate.name}`);
 
     try {
         const response = await fetch(`${BACKEND_URL}/api/interview-questions`, {
@@ -492,11 +583,10 @@ async function generateInterviewQuestions() {
         renderQuestions("behaviourQuestions", interviewData.behaviour);
 
         hideLoading();
-        notify("Interview questions generated successfully.");
     } catch (error) {
         console.error("Question generation error:", error);
         hideLoading();
-        notify("Error generating questions: " + error.message);
+        notify("Could not generate questions: " + error.message);
     }
 }
 
@@ -506,13 +596,7 @@ function renderQuestions(containerId, questions) {
 
     if (!questions || questions.length === 0) {
         container.innerHTML = `
-            <div class="question-item">
-                <div class="question-number">!</div>
-                <div class="question-content">
-                    <h4>No questions generated.</h4>
-                    <p class="question-description">Try generating questions again.</p>
-                </div>
-            </div>
+            <p class="empty-state">No questions came back. Try generating them again.</p>
         `;
         return;
     }
@@ -522,7 +606,7 @@ function renderQuestions(containerId, questions) {
             <div class="question-number">${index + 1}</div>
             <div class="question-content">
                 <h4>${escapeHtml(q.question)}</h4>
-                <p class="question-description"><span>Purpose:</span> ${escapeHtml(q.reason)}</p>
+                <p class="question-description"><span>Purpose</span> · ${escapeHtml(q.reason)}</p>
                 <div class="expected-answer">
                     <strong>Expected Answer</strong>
                     <p>${escapeHtml(q.expected)}</p>
@@ -538,7 +622,7 @@ function applyDashboardSearch(keyword) {
 
 function downloadReport() {
     if (!currentCandidate) {
-        notify("Please select or analyze a candidate first.");
+        notify("Select or analyze a candidate first");
         return;
     }
 
@@ -582,8 +666,6 @@ Report Generated: ${new Date().toLocaleString()}
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-
-    notify("Report downloaded.");
 }
 
 function resetUpload() {
@@ -595,7 +677,7 @@ function resetUpload() {
     if (status) status.innerHTML = "";
     if (jd) jd.value = DEFAULT_JOB_DESCRIPTION;
 
-    notify("Upload form has been reset.");
+    updateOpenRole();
 }
 
 function initializeApp() {
@@ -603,6 +685,8 @@ function initializeApp() {
     currentCandidate = candidates[0] || null;
 
     loadDefaultJobDescription();
+    updateOpenRole();
+    renderDial(document.getElementById("bandDial"), parseInt(document.getElementById("statAvgMatch")?.innerText, 10), "average match");
     renderCandidateCards("");
     updateAnalysis();
     updateInterview();
@@ -632,9 +716,12 @@ function initializeApp() {
     const notificationBtn = document.querySelector(".notification");
     if (notificationBtn) {
         notificationBtn.addEventListener("click", () => {
-            notify(`HirePilot AI\n\nResume analysis ready.\nCandidate reports ready.\nAI interview generator ready.\nBackend connected.`);
+            notify("No new notifications");
         });
     }
+
+    const jdInput = document.getElementById("jd-input");
+    if (jdInput) jdInput.addEventListener("input", updateOpenRole);
 
     const downloadBtn = document.getElementById("downloadReportBtn");
     if (downloadBtn) downloadBtn.addEventListener("click", downloadReport);
@@ -651,52 +738,3 @@ window.resetUpload = resetUpload;
 
 document.addEventListener("DOMContentLoaded", initializeApp);
 
-const loadingStyles = document.createElement("style");
-loadingStyles.textContent = `
-    #loadingOverlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(9, 9, 11, 0.85);
-        backdrop-filter: blur(8px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-    }
-
-    .loading-box {
-        background: #111827;
-        border: 1px solid #2B3444;
-        border-radius: 18px;
-        padding: 42px 50px;
-        text-align: center;
-        max-width: 400px;
-        box-shadow: 0 10px 40px rgba(0,0,0,.35);
-    }
-
-    .loading-box h3 {
-        margin: 16px 0 8px;
-        font-size: 24px;
-    }
-
-    .loading-box p {
-        color: #9CA3AF;
-        margin-top: 8px;
-        font-size: 14px;
-    }
-
-    .spinner {
-        width: 48px;
-        height: 48px;
-        border: 4px solid #2B3444;
-        border-top: 4px solid #4F46E5;
-        border-radius: 50%;
-        margin: 0 auto;
-        animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-        to { transform: rotate(360deg); }
-    }
-`;
-document.head.appendChild(loadingStyles);

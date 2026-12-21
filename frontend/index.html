@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HirePilot AI</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 
 <body>
@@ -22,45 +23,36 @@
     <aside class="sidebar">
 
         <div class="logo">
-
-            <div class="logo-icon">
-                HP
-            </div>
-
-            <div>
-                <h2>HirePilot</h2>
-                <span>AI Recruitment</span>
-            </div>
-
+            <span class="logo-mark"><i data-lucide="compass"></i></span>
+            <span class="logo-name">HirePilot</span>
         </div>
 
         <nav>
 
             <button class="menu active" data-page="dashboard" onclick="showPage('dashboard')">
                 <i data-lucide="layout-dashboard"></i>
-                Dashboard
+                <span>Dashboard</span>
             </button>
 
             <button class="menu" data-page="upload" onclick="showPage('upload')">
-                <i data-lucide="upload-cloud"></i>
-                Upload Resume
+                <i data-lucide="upload"></i>
+                <span>Upload resume</span>
             </button>
 
             <button class="menu" data-page="analysis" onclick="showPage('analysis')">
-                <i data-lucide="brain"></i>
-                Candidate Analysis
+                <i data-lucide="file-search"></i>
+                <span>Candidate analysis</span>
             </button>
 
             <button class="menu" data-page="interview" onclick="showPage('interview')">
-                <i data-lucide="message-circle"></i>
-                AI Interview
+                <i data-lucide="message-square"></i>
+                <span>Interview questions</span>
             </button>
 
             <button class="menu" data-page="reports" onclick="showPage('reports')">
                 <i data-lucide="file-text"></i>
-                Reports
+                <span>Reports</span>
             </button>
-
 
         </nav>
 
@@ -74,52 +66,33 @@
 
         <header class="topbar">
 
-            <div>
-
-                <h1>Hiring Dashboard</h1>
-
-                <p>
-                    AI-powered recruitment overview
-                </p>
-
+            <div class="topbar-title">
+                <h1 id="pageTitle">Hiring dashboard</h1>
+                <p id="pageSubtitle">December 2026</p>
             </div>
 
             <div class="top-actions">
 
-                <div class="search-box">
-
+                <label class="search-box">
                     <i data-lucide="search"></i>
-
                     <input
                         type="text"
-                        placeholder="Search candidate..."
+                        placeholder="Search candidates"
                         id="searchInput"
+                        aria-label="Search candidates"
                     >
+                </label>
 
-                </div>
-
-                <button class="notification">
-
+                <button class="notification" aria-label="Notifications">
                     <i data-lucide="bell"></i>
-
                 </button>
 
                 <div class="profile">
-
-                    <div class="avatar">
-
-                        JD
-
-                    </div>
-
+                    <div class="avatar">JD</div>
                     <div>
-
                         <strong>John Doe</strong>
-
-                        <span>HR Manager</span>
-
+                        <span>HR manager</span>
                     </div>
-
                 </div>
 
             </div>
@@ -128,77 +101,78 @@
 
         <!-- DASHBOARD -->
 
-        <section
-            class="page active"
-            id="dashboard"
-        >
+        <section class="page active" id="dashboard">
+
+            <!-- Desk band: the one image moment on the dashboard -->
+
+            <div class="desk-band" id="deskBand">
+
+                <img
+                    class="desk-photo"
+                    src="assets/desk-dusk.jpg"
+                    alt=""
+                    onerror="this.closest('.desk-band').classList.add('no-photo')"
+                >
+
+                <div class="desk-fallback" aria-hidden="true">
+                    <div class="dial dial-band" id="bandDial"></div>
+                </div>
+
+                <div class="desk-copy">
+                    <span class="desk-kicker">Open role</span>
+                    <h2 id="openRole">Software Engineer</h2>
+                    <p>Every resume is read against this job description for match, gaps and interview questions</p>
+                    <button class="text-link" onclick="showPage('upload')">
+                        Edit job description
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
 
             <!-- KPI -->
 
             <div class="stats">
 
                 <div class="stat-card">
-
-                    <span>Total Candidates</span>
-
+                    <span>Total candidates</span>
                     <h2>247</h2>
-
-                    <small>+18% this month</small>
-
+                    <small class="up">+18% vs last month</small>
                 </div>
 
                 <div class="stat-card">
-
                     <span>Shortlisted</span>
-
                     <h2>68</h2>
-
-                    <small>28%</small>
-
+                    <small>28% of candidates</small>
                 </div>
 
                 <div class="stat-card">
-
                     <span>Interviews</span>
-
                     <h2>31</h2>
-
-                    <small>Today</small>
-
+                    <small>Scheduled today</small>
                 </div>
 
                 <div class="stat-card">
-
-                    <span>Average Match</span>
-
-                    <h2>88%</h2>
-
-                    <small>Excellent</small>
-
+                    <span>Average match</span>
+                    <h2 id="statAvgMatch">88%</h2>
+                    <small>Across all resumes</small>
                 </div>
 
             </div>
 
-            <!-- Candidate Table -->
+            <!-- Candidates -->
 
             <div class="card">
 
                 <div class="card-header">
 
                     <div>
-
                         <h2>Candidates</h2>
-
-                        <p>
-                            Click any candidate to view detailed AI analysis.
-                        </p>
-
+                        <p>Select a candidate to open their analysis</p>
                     </div>
 
                     <button class="primary" onclick="showPage('upload')">
-
-                        Upload Resume
-
+                        Upload resume
                     </button>
 
                 </div>
@@ -206,7 +180,8 @@
                 <div id="candidateCards" class="candidate-grid"></div>
 
             </div>
-                    </section>
+
+        </section>
 
         <!-- ========================= -->
         <!-- UPLOAD PAGE -->
@@ -220,11 +195,11 @@
 
                     <div class="upload-area">
 
-                        <i data-lucide="upload-cloud"></i>
+                        <span class="upload-icon"><i data-lucide="upload"></i></span>
 
-                        <h2>Upload Candidate Resume</h2>
+                        <h2>Upload a resume</h2>
 
-                        <p>Drag & Drop PDF or DOCX</p>
+                        <p>PDF or DOCX</p>
 
                         <input
                             type="file"
@@ -235,7 +210,7 @@
                         <button
                             class="primary"
                             onclick="analyzeCandidate()">
-                            Analyze Resume
+                            Analyze resume
                         </button>
 
                         <p
@@ -249,9 +224,10 @@
 
                 <div class="card">
 
-                    <h2>Job Description</h2>
+                    <h2 class="card-title">Job description</h2>
+                    <p class="card-sub">The resume is scored against this text</p>
 
-                    <textarea id="jd-input"></textarea>
+                    <textarea id="jd-input" aria-label="Job description"></textarea>
 
                 </div>
 
@@ -265,38 +241,22 @@
 
         <section class="page" id="analysis">
 
-            <div class="analysis-header">
+            <div class="analysis-header card">
 
                 <div class="candidate-profile">
 
-                    <div
-                        class="avatar large"
-                        id="candidateAvatar">
-
-                        AM
-
-                    </div>
+                    <div class="avatar large" id="candidateAvatar">AM</div>
 
                     <div>
-
-                        <h2 id="candidate-name">
-                            Ava Mitchell
-                        </h2>
-
-                        <p id="candidate-role">
-                            Senior Software Engineer
-                        </p>
-
+                        <h2 id="candidate-name">Ava Mitchell</h2>
+                        <p id="candidate-role">Senior Software Engineer</p>
                     </div>
 
                 </div>
 
                 <div class="match-circle">
-
-                    <span id="match-score">
-                        94%
-                    </span>
-
+                    <div class="dial" id="analysisDial"></div>
+                    <span id="match-score" class="visually-hidden">94%</span>
                 </div>
 
             </div>
@@ -305,14 +265,12 @@
 
                 <div class="card">
 
-                    <h3>AI Summary</h3>
+                    <h3>Summary</h3>
 
                     <p id="ai-summary">
-
                         Candidate demonstrates excellent
                         frontend architecture knowledge with
                         strong React and Node.js experience.
-
                     </p>
 
                 </div>
@@ -322,44 +280,34 @@
                     <h3>Strengths</h3>
 
                     <ul id="strengthList">
-
                         <li>React</li>
                         <li>Next.js</li>
                         <li>Node.js</li>
                         <li>Leadership</li>
-
                     </ul>
 
                 </div>
 
                 <div class="card">
 
-                    <h3>Missing Skills</h3>
+                    <h3>Missing skills</h3>
 
                     <ul id="missingSkills">
-
                         <li>Docker</li>
                         <li>Kubernetes</li>
-
                     </ul>
 
                 </div>
 
                 <div class="card">
 
-                    <h3>Hiring Recommendation</h3>
+                    <h3>Recommendation</h3>
 
-                    <div class="recommendation success">
-
-                        Strong Hire
-
-                    </div>
+                    <div class="recommendation success">Strong hire</div>
 
                     <p>
-
                         Candidate exceeds technical requirements
                         and has relevant leadership experience.
-
                     </p>
 
                 </div>
@@ -377,24 +325,12 @@
             <div class="page-header interview-page-header">
 
                 <div>
-
-                    <span class="section-label">
-                        AI INTERVIEW QUESTION GENERATOR
-                    </span>
-
-                    <h2>
-                        Smart Interview Preparation
-                    </h2>
-
-                    <p>
-                        Generate tailored technical and behavioural questions for the selected candidate.
-                    </p>
-
+                    <h2>Questions for this candidate</h2>
+                    <p>Technical and behavioural questions drawn from the resume and the job description</p>
                 </div>
 
-                <button class="primary-btn" onclick="generateInterviewQuestions()">
-                    <i data-lucide="sparkles"></i>
-                    Generate Questions
+                <button class="primary" onclick="generateInterviewQuestions()">
+                    Generate questions
                 </button>
 
             </div>
@@ -405,24 +341,18 @@
 
                     <div class="candidate-summary">
 
-                        <div class="avatar large" id="candidate-summary-avatar">
-                            AM
-                        </div>
+                        <div class="avatar large" id="candidate-summary-avatar">AM</div>
 
                         <div class="candidate-summary-info">
 
-                            <h3 id="candidate-summary-name">
-                                Ava Mitchell
-                            </h3>
+                            <h3 id="candidate-summary-name">Ava Mitchell</h3>
 
-                            <p id="candidate-summary-role">
-                                Senior Software Engineer
-                            </p>
+                            <p id="candidate-summary-role">Senior Software Engineer</p>
 
                             <div class="candidate-meta">
-                                <span id="candidate-summary-match">Match: 94%</span>
-                                <span id="candidate-summary-experience">Experience: 6 Years</span>
-                                <span id="candidate-summary-email">Email: ava@email.com</span>
+                                <span id="candidate-summary-match">94% match</span>
+                                <span id="candidate-summary-experience">6 Years</span>
+                                <span id="candidate-summary-email">ava@email.com</span>
                             </div>
 
                         </div>
@@ -435,14 +365,11 @@
 
                     <div class="interview-header">
 
-                        <i data-lucide="cpu"></i>
+                        <i data-lucide="code"></i>
 
                         <div>
-
-                            <h3>Technical Questions</h3>
-
-                            <p>Questions generated from the candidate's resume and job description.</p>
-
+                            <h3>Technical questions</h3>
+                            <p>Drawn from the resume and the job description</p>
                         </div>
 
                     </div>
@@ -458,11 +385,8 @@
                         <i data-lucide="users"></i>
 
                         <div>
-
-                            <h3>Behavioural Questions</h3>
-
-                            <p>Assess teamwork, communication and leadership skills.</p>
-
+                            <h3>Behavioural questions</h3>
+                            <p>Teamwork, communication and leadership</p>
                         </div>
 
                     </div>
@@ -486,53 +410,42 @@
                 <div class="card-header">
 
                     <div>
-
-                        <h2>Candidate Report</h2>
-
-                        <p>
-
-                            AI generated hiring report
-
-                        </p>
-
+                        <h2>Candidate report</h2>
+                        <p>Evaluation, match score and recommendation in one file</p>
                     </div>
 
                     <button id="downloadReportBtn" class="primary">
-                        Download PDF
+                        Download report
                     </button>
 
                 </div>
 
                 <div class="report">
 
-                    <h3>Executive Summary</h3>
-
-                    <p id="reportSummary">
-
-                        This report contains the candidate evaluation, match score, strengths, weaknesses and AI hiring recommendation.
-
-                    </p>
+                    <div>
+                        <h3>Summary</h3>
+                        <p id="reportSummary">
+                            This report contains the candidate evaluation, match score, strengths, weaknesses and hiring recommendation.
+                        </p>
+                    </div>
 
                     <div class="report-metrics">
 
                         <div class="report-metric">
-                            <span>Match Score</span>
+                            <span>Match score</span>
                             <strong id="reportMatchScore">94%</strong>
                         </div>
 
                         <div class="report-metric">
                             <span>Recommendation</span>
-                            <strong id="reportRecommendationText">Strong Hire</strong>
+                            <strong id="reportRecommendationText">Strong hire</strong>
                         </div>
 
                     </div>
 
-                    <h3>Recommendation</h3>
-
-                    <div id="reportRecommendation" class="recommendation success">
-
-                        Strong Hire
-
+                    <div class="report-recommendation">
+                        <h3>Recommendation</h3>
+                        <div id="reportRecommendation" class="recommendation success">Strong hire</div>
                     </div>
 
                     <div class="report-lists">
@@ -543,7 +456,7 @@
                         </div>
 
                         <div>
-                            <h3>Missing Skills</h3>
+                            <h3>Missing skills</h3>
                             <ul id="reportMissingSkills"></ul>
                         </div>
 
@@ -558,12 +471,6 @@
     </main>
 
 </div>
-
-<script src="https://unpkg.com/lucide@latest"></script>
-
-<script>
-    lucide.createIcons();
-</script>
 
 <script src="app.js"></script>
 
